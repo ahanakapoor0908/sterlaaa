@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STERLA – Offline AI</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+    body {
+        background: #eef4ff;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    #login {
+        width: 350px;
+        padding: 25px;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 10px;
+        border: 1px solid #c7d7f7;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 18px;
+        border: none;
+        background: #0057ff;
+        color: white;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+    #dashboard {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+    }
+    .topbar {
+        background: #0057ff;
+        color: white;
+        padding: 16px;
+        font-size: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+    .tools {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    textarea {
+        width: 100%;
+        height: 120px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #c7d7f7;
+        margin-top: 10px;
+    }
+    .out {
+        margin-top: 10px;
+        padding: 10px;
+        background: #eef4ff;
+        border-radius: 10px;
+        min-height: 80px;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2 style="color:#003b95;">STERLA Login</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" placeholder="Password" type="password">
+    <button onclick="fakeLogin()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <div class="topbar">STERLA Dashboard (Offline AI)</div>
+
+    <div class="tools">
+        <div class="card">
+            <h3>AI Chat</h3>
+            <textarea id="chatIn"></textarea>
+            <button onclick="fakeAI('chat')">Ask</button>
+            <div id="chatOut" class="out"></div>
+        </div>
+
+        <div class="card">
+            <h3>Summary</h3>
+            <textarea id="sumIn"></textarea>
+            <button onclick="fakeAI('summary')">Summarize</button>
+            <div id="sumOut" class="out"></div>
+        </div>
+
+        <div class="card">
+            <h3>MCQs</h3>
+            <textarea id="mcqIn"></textarea>
+            <button onclick="fakeAI('mcq')">Generate MCQs</button>
+            <div id="mcqOut" class="out"></div>
+        </div>
+
+        <div class="card">
+            <h3>Worksheet</h3>
+            <textarea id="wsIn"></textarea>
+            <button onclick="fakeAI('worksheet')">Generate Worksheet</button>
+            <div id="wsOut" class="out"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function fakeLogin() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+
+/* SIMPLE OFFLINE AI ENGINE */
+function fakeAI(type) {
+    if (type === "chat") {
+        let q = document.getElementById("chatIn").value;
+        document.getElementById("chatOut").innerText =
+            "This is a simulated AI response to:\n\n" + q +
+            "\n\n(Sterla offline mode cannot access real AI.)";
+    }
+
+    if (type === "summary") {
+        let text = document.getElementById("sumIn").value;
+        let words = text.split(" ");
+        let shortText = words.slice(0, Math.min(40, words.length)).join(" ");
+        document.getElementById("sumOut").innerText =
+            "Summary:\n" + shortText + " ...";
+    }
+
+    if (type === "mcq") {
+        let topic = document.getElementById("mcqIn").value;
+        document.getElementById("mcqOut").innerText =
+            `MCQs for ${topic}:\n
+1. What is ${topic}?  
+a) Something  b) Something  c) Something  
+Answer: a  
+
+2. Why is ${topic} important?  
+a) Reason  b) Reason  
+Answer: a  
+
+3. Example of ${topic}?  
+Answer: Example.`;
+    }
+
+    if (type === "worksheet") {
+        let ch = document.getElementById("wsIn").value;
+        document.getElementById("wsOut").innerText =
+            `Worksheet - ${ch}\n
+Short Qs:
+1) Define ${ch}.
+2) Explain importance.
+3) Give 2 examples.
+4) Draw a diagram (optional).
+5) Write 3 facts.
+
+Long Qs:
+1) Describe ${ch} in detail.
+2) Explain advantages.
+3) Explain real-life uses.`;
+    }
+}
+</script>
+
+</body>
+</html>
